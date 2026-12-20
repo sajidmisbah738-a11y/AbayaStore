@@ -1,0 +1,160 @@
+﻿@model AbayaStore.Models.Product
+
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="container py-5">
+    <div class="row align-items-center">
+
+        <!-- Product Image -->
+        <div class="col-md-6 mb-4">
+            <img src="@Url.Content(Model.Image)"
+                 alt="@Model.ProductName"
+                 class="img-fluid rounded"
+                 style="width:100%; max-height:600px; object-fit:cover;" />
+        </div>
+
+        <!-- Product Information -->
+        <div class="col-md-6">
+
+            <h2>@Model.ProductName</h2>
+
+            <h4 class="my-3">Rs. @Model.Price</h4>
+
+            <p>@Model.Description</p>
+
+            @if (Model.StockQuantity > 0)
+            {
+                <p class="text-success">
+                    In Stock (@Model.StockQuantity available)
+                </p>
+
+                <form asp-controller="Cart"
+                      asp-action="AddToCart"
+                      method="post">
+
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.ProductId" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Size</label>
+
+                        <select name="size"
+                                class="form-select"
+                                required>
+                            <option value="">Choose Size</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Select Length</label>
+
+                        <select name="length"
+                                class="form-select"
+                                required>
+                            <option value="">Choose Length</option>
+                            <option value="52 inches">52 inches</option>
+                            <option value="54 inches">54 inches</option>
+                            <option value="56 inches">56 inches</option>
+                            <option value="58 inches">58 inches</option>
+                            <option value="60 inches">60 inches</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Quantity</label>
+
+                        <input type="number"
+                               name="quantity"
+                               class="form-control"
+                               value="1"
+                               min="1"
+                               max="@Model.StockQuantity"
+                               required />
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-dark w-100">
+                        Add to Cart
+                    </button>
+
+                </form>
+            }
+            else
+            {
+                <p class="text-danger">Out of Stock</p>
+            }
+
+            <a asp-controller="Product"
+               asp-action="Index"
+               class="btn btn-outline-dark mt-3">
+                Continue Shopping
+            </a>
+
+        </div>
+    </div>
+</div>
+
+<!-- Customer Review Form -->
+<div class="container mt-5">
+
+    <hr class="my-5" />
+
+    @await Html.PartialAsync(
+    "/Views/Shared/_ReviewForm.cshtml",
+        Model.ProductId
+        )
+
+</div>
+
+<!-- Customer Reviews Display -->
+<div class="container mt-5 mb-5">
+
+    <h2 style="color:#b08d57;">CUSTOMER REVIEWS</h2>
+
+    @{
+        var reviews = ViewBag.Reviews
+        as List<AbayaStore.Models.Review>;
+    }
+
+    @if (reviews != null && reviews.Any())
+    {
+        foreach (var review in reviews)
+        {
+            <div class="p-3 mb-3"
+                 style="background:#faf7f1; border:1px solid #ddd; border-radius:8px;">
+
+                <h5>@review.Customer?.FullName</h5>
+
+                <div style="color:#b08d57; font-size:20px;">
+                    @for (int i = 0; i < review.Rating; i++)
+                    {
+                        <span>★</span>
+                    }
+                </div>
+
+                <p>@review.Comment</p>
+
+                <small class="text-muted">
+                    @review.ReviewDate.ToString("dd MMM yyyy")
+                </small>
+
+            </div>
+        }
+    }
+    else
+    {
+        <p>No approved reviews yet. Be the first to review!</p>
+    }
+
+</div>

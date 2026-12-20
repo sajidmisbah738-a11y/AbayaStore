@@ -1,0 +1,140 @@
+﻿@model IEnumerable<AbayaStore.Models.Product>
+
+@{
+    ViewData["Title"] = ViewBag.CategoryName;
+}
+
+<style>
+    .category-page {
+        background: #faf7f1;
+        min-height: 80vh;
+        padding: 50px 0;
+    }
+
+    .category-heading {
+        text-align: center;
+        font-family: Georgia, serif;
+        color: #211d19;
+        margin-bottom: 40px;
+    }
+
+        .category-heading p {
+            color: #8b8175;
+            font-family: Arial, sans-serif;
+        }
+
+    .product-card {
+        background: white;
+        border: 1px solid #e8dfd1;
+        height: 100%;
+        transition: .3s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+        }
+
+    .product-info {
+        padding: 15px;
+        text-align: center;
+    }
+
+        .product-info h5 {
+            color: #302820;
+        }
+
+    .product-price {
+        color: #a98750;
+        font-weight: bold;
+        font-size: 17px;
+    }
+
+    .view-btn {
+        display: inline-block;
+        background: #a98750;
+        color: white;
+        padding: 10px 22px;
+        text-decoration: none;
+        margin-top: 8px;
+    }
+
+        .view-btn:hover {
+            background: #806238;
+            color: white;
+        }
+
+    .empty-message {
+        text-align: center;
+        padding: 60px 15px;
+        color: #806238;
+    }
+</style>
+
+<div class="category-page">
+    <div class="container">
+
+        <div class="category-heading">
+            <h1>@ViewBag.CategoryName</h1>
+            <p>Explore our elegant collection</p>
+        </div>
+
+        <div class="row g-4">
+
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var product in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="product-card">
+
+                            <img src="@product.Image"
+                                 alt="@product.ProductName" />
+
+                            <div class="product-info">
+                                <h5>@product.ProductName</h5>
+
+                                <div class="product-price">
+                                    PKR @product.Price.ToString("N0")
+                                </div>
+
+                                @if (product.StockQuantity > 0)
+                                {
+                                    <a asp-controller="ProductDetails"
+                                       asp-action="Details"
+                                       asp-route-id="@product.ProductId"
+                                       class="view-btn">
+                                        View Details
+                                    </a>
+                                }
+                                else
+                                {
+                                    <p class="text-danger mt-2">
+                                        Out of Stock
+                                    </p>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-12">
+                    <div class="empty-message">
+                        <h3>No Products Available</h3>
+                        <p>Products will appear here when added by Admin.</p>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

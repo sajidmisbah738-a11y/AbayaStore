@@ -1,0 +1,124 @@
+﻿@model AbayaStore.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+    var categories = ViewBag.Categories as IEnumerable<AbayaStore.Models.Category>
+                     ?? Enumerable.Empty<AbayaStore.Models.Category>();
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm mx-auto p-4"
+         style="max-width:750px; background:#faf7f1;">
+
+        <h2 class="text-center mb-4"
+            style="font-family:Georgia,serif;">
+            Edit Product
+        </h2>
+
+        <form asp-controller="Admin"
+              asp-action="EditProduct"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="ProductId" />
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ProductName" class="form-label">
+                    Product Name
+                </label>
+                <input asp-for="ProductName" class="form-control" />
+                <span asp-validation-for="ProductName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">
+                    Select Category
+                </label>
+
+                <select asp-for="CategoryId"
+                        class="form-select"
+                        required>
+                    <option value="">-- Choose Category --</option>
+
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category.CategoryId">
+                            @category.CategoryName
+                        </option>
+                    }
+                </select>
+
+                <span asp-validation-for="CategoryId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">
+                    Price (PKR)
+                </label>
+                <input asp-for="Price"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StockQuantity" class="form-label">
+                    Stock Quantity
+                </label>
+                <input asp-for="StockQuantity"
+                       type="number"
+                       min="0"
+                       class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Current Product Image</label>
+
+                @if (!string.IsNullOrEmpty(Model.Image))
+                {
+                    <div class="mb-2">
+                        <img src="@Model.Image"
+                             alt="@Model.ProductName"
+                             style="width:140px;height:160px;object-fit:cover;" />
+                    </div>
+                }
+
+                <label class="form-label">Upload New Image (Optional)</label>
+                <input type="file"
+                       name="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-dark px-4"
+                    style="background:#a98750;border:none;">
+                Update Product
+            </button>
+
+            <a asp-controller="Admin"
+               asp-action="Products"
+               class="btn btn-outline-secondary ms-2">
+                Cancel
+            </a>
+
+        </form>
+    </div>
+</div>

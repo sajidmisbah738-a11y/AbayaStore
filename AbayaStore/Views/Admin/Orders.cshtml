@@ -1,0 +1,127 @@
+﻿@model IEnumerable<AbayaStore.Models.Order>
+
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<style>
+    body {
+        background: #f7f3ed;
+    }
+
+    .orders-page {
+        padding: 40px 0;
+    }
+
+    .heading {
+        color: #211d19;
+        font-family: Georgia,serif;
+    }
+
+    .orders-table {
+        background: white;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .orders-table th {
+            background: #211d19;
+            color: #e8d4a9;
+            padding: 15px;
+        }
+
+        .orders-table td {
+            padding: 14px;
+            vertical-align: middle;
+        }
+
+    .status-select {
+        padding: 8px;
+        border: 1px solid #ddd3c4;
+        border-radius: 5px;
+    }
+
+    .update-btn {
+        background: #211d19;
+        color: white;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="container orders-page">
+    <h1 class="heading">Customer Orders</h1>
+    <p>View and update customer order status.</p>
+
+    <div class="table-responsive mt-4">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Current Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>#@order.OrderId</td>
+                        <td>@order.CustomerName</td>
+                        <td>@order.Phone</td>
+                        <td>@order.City</td>
+                        <td>@order.OrderDate.ToString("dd MMM yyyy")</td>
+                        <td>Rs. @order.TotalAmount.ToString("N0")</td>
+                        <td>@order.Status</td>
+
+                        <td>
+                            <form asp-controller="AdminOrders"
+                                  asp-action="UpdateStatus"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="id"
+                                       value="@order.OrderId" />
+
+                                <select name="status" class="status-select">
+                                    <option value="Pending"
+                                            selected="@(order.Status == "Pending")">
+                                        Pending
+                                    </option>
+                                    <option value="Processing"
+                                            selected="@(order.Status == "Processing")">
+                                        Processing
+                                    </option>
+                                    <option value="Shipped"
+                                            selected="@(order.Status == "Shipped")">
+                                        Shipped
+                                    </option>
+                                    <option value="Delivered"
+                                            selected="@(order.Status == "Delivered")">
+                                        Delivered
+                                    </option>
+                                    <option value="Cancelled"
+                                            selected="@(order.Status == "Cancelled")">
+                                        Cancelled
+                                    </option>
+                                </select>
+
+                                <button type="submit" class="update-btn">
+                                    Update
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

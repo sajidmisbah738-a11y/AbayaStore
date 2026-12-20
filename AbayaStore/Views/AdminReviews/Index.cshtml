@@ -1,0 +1,150 @@
+﻿@model IEnumerable<AbayaStore.Models.Review>
+
+@{
+    ViewData["Title"] = "Manage Reviews";
+}
+
+<style>
+    .reviews-page {
+        background: #f8f5ef;
+        min-height: 80vh;
+        padding: 40px 15px;
+    }
+
+    .reviews-card {
+        max-width: 1100px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border: 1px solid #d8c5a0;
+        border-radius: 12px;
+    }
+
+    .reviews-title {
+        color: #b08d57;
+        text-align: center;
+        font-family: Georgia, serif;
+        margin-bottom: 30px;
+    }
+
+    .review-table th {
+        background: #211d19;
+        color: white;
+        padding: 14px;
+    }
+
+    .review-table td {
+        padding: 14px;
+        vertical-align: middle;
+    }
+
+    .approve-btn {
+        background: #b08d57;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+    }
+
+    .delete-btn {
+        background: #8b2525;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 5px;
+    }
+</style>
+
+<div class="reviews-page">
+    <div class="reviews-card">
+
+        <h2 class="reviews-title">CUSTOMER REVIEWS</h2>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-bordered review-table">
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Customer</th>
+                        <th>Rating</th>
+                        <th>Comment</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var review in Model)
+                    {
+                        <tr>
+                            <td>@review.Product?.ProductName</td>
+                            <td>@review.Customer?.FullName</td>
+                            <td style="color:#b08d57;">
+                                @review.Rating / 5 ★
+                            </td>
+                            <td>@review.Comment</td>
+                            <td>@review.ReviewDate.ToString("dd MMM yyyy")</td>
+                            <td>
+                                @if (review.IsApproved)
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                            </td>
+                            <td>
+                                @if (!review.IsApproved)
+                                {
+                                    <form asp-action="Approve"
+                                          method="post"
+                                          class="mb-2">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@review.ReviewId" />
+                                        <button class="approve-btn"
+                                                type="submit">
+                                            Approve
+                                        </button>
+                                    </form>
+                                }
+
+                                <form asp-action="Delete"
+                                      method="post"
+                                      onsubmit="return confirm('Delete this review?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@review.ReviewId" />
+                                    <button class="delete-btn"
+                                            type="submit">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+        <a asp-controller="Admin"
+           asp-action="Dashboard"
+           class="btn btn-dark mt-3">
+            Back to Dashboard
+        </a>
+
+    </div>
+</div>

@@ -1,0 +1,516 @@
+﻿@model IEnumerable<AbayaStore.Models.Product>
+
+@{
+    ViewData["Title"] = "AbayaStore | Luxury Abaya Collection";
+    var products = Model ?? Enumerable.Empty<AbayaStore.Models.Product>();
+}
+
+<style>
+    .abaya-home {
+        background: #faf7f1;
+        color: #211d19;
+        font-family: Georgia, 'Times New Roman', serif;
+    }
+
+    .announcement {
+        background: #171512;
+        color: #e8c58d;
+        padding: 10px;
+        overflow: hidden;
+        white-space: nowrap;
+        font: 13px Arial, sans-serif;
+    }
+
+        .announcement span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: announcementMove 18s linear infinite;
+        }
+
+    @@keyframes announcementMove {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-100%);
+        }
+    }
+
+    .luxury-nav {
+        background: #211d19;
+        padding: 17px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .brand-name {
+        color: #e8c58d;
+        font-size: 29px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .brand-tagline {
+        color: #eee1cd;
+        font: 11px Arial, sans-serif;
+        letter-spacing: 2px;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font: 14px Arial, sans-serif;
+            transition: .3s;
+        }
+
+            .nav-links a:hover {
+                color: #e8c58d;
+            }
+
+    .hero {
+        height: 440px;
+        position: relative;
+        overflow: hidden;
+        background: #211d19;
+    }
+
+    .hero-slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+    }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .65;
+        }
+
+    .hero-content {
+        position: absolute;
+        top: 50%;
+        left: 8%;
+        transform: translateY(-50%);
+        color: white;
+        max-width: 540px;
+        z-index: 2;
+    }
+
+        .hero-content small {
+            color: #e8c58d;
+            font-size: 23px;
+            font-style: italic;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .hero-content p {
+            font: 17px Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+    .gold-btn {
+        display: inline-block;
+        background: #d9b47c;
+        color: #211d19;
+        padding: 13px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font: bold 14px Arial, sans-serif;
+        margin-top: 15px;
+        transition: .3s;
+    }
+
+        .gold-btn:hover {
+            background: white;
+            color: #211d19;
+            transform: translateY(-3px);
+        }
+
+    .slider-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+    }
+
+    .slider-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #aaa;
+        border: none;
+        padding: 0;
+    }
+
+        .slider-dot.active {
+            background: #e8c58d;
+        }
+
+    .services {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        background: #eee6da;
+        padding: 23px 5%;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .service-item h6 {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .service-item p {
+        font: 12px Arial, sans-serif;
+        margin: 0;
+    }
+
+    .section-heading {
+        text-align: center;
+        padding: 45px 10px 25px;
+    }
+
+        .section-heading h2 {
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .section-heading p {
+            color: #777;
+            font: 14px Arial, sans-serif;
+        }
+
+    .product-card {
+        background: white;
+        border: 1px solid #eee5d9;
+        border-radius: 10px;
+        overflow: hidden;
+        height: 100%;
+        transition: .35s;
+    }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,.12);
+        }
+
+    .product-image {
+        height: 340px;
+        overflow: hidden;
+        background: #eee;
+    }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+    .product-card:hover .product-image img {
+        transform: scale(1.07);
+    }
+
+    .product-info {
+        padding: 20px;
+        text-align: center;
+    }
+
+        .product-info h5 {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+    .product-price {
+        color: #9a713c;
+        font-size: 19px;
+        font-weight: bold;
+        margin: 12px 0 18px;
+    }
+
+    .product-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detail-btn,
+    .cart-btn {
+        display: block;
+        width: 100%;
+        padding: 12px;
+        border-radius: 25px;
+        text-align: center;
+        text-decoration: none;
+        font: bold 14px Arial, sans-serif;
+        transition: .3s;
+    }
+
+    .detail-btn {
+        background: #eee6da;
+        color: #211d19;
+        border: 1px solid #d8c8b3;
+    }
+
+        .detail-btn:hover {
+            background: #d9b47c;
+            color: #211d19;
+        }
+
+    .cart-btn {
+        background: #211d19;
+        color: white;
+        border: 1px solid #211d19;
+    }
+
+        .cart-btn:hover {
+            background: #bd9660;
+            color: #171512;
+        }
+
+    .luxury-footer {
+        background: #211d19;
+        color: #eee1cd;
+        text-align: center;
+        padding: 35px 15px;
+        margin-top: 55px;
+    }
+
+        .luxury-footer h3 {
+            color: #e8c58d;
+        }
+
+    @@media (max-width: 768px) {
+        .luxury-nav {
+            justify-content: center;
+            text-align: center;
+        }
+
+        .nav-links {
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .hero {
+            height: 370px;
+        }
+
+        .hero-content {
+            left: 6%;
+            right: 6%;
+        }
+
+            .hero-content h1 {
+                font-size: 39px;
+            }
+
+        .services {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .product-image {
+            height: 300px;
+        }
+    }
+</style>
+
+<div class="abaya-home">
+
+    <div class="announcement">
+        <span>✦ FREE DELIVERY ON ORDERS ABOVE RS. 3000 ✦ DISCOVER OUR LATEST ABAYA COLLECTION ✦ ELEGANCE IN EVERY DETAIL ✦</span>
+    </div>
+
+    @* Duplicate navigation removed; shared navbar is in _Layout.cshtml. *@
+
+    <section class="hero">
+
+        <div class="hero-slide active">
+            <img src="/NewFolder3/minimal-black-abaya.jpg"
+                 alt="Black Abaya Collection">
+        </div>
+
+        <div class="hero-slide">
+            <img src="/NewFolder3/stylish-black-abaya.jpg"
+                 alt="Embroidered Abaya">
+        </div>
+
+        <div class="hero-slide">
+            <img src="/NewFolder3/classic-open-abaya.jpg"
+                 alt="Luxury Open Abaya">
+        </div>
+
+        <div class="hero-content">
+            <small>Elegant &amp; Modest</small>
+            <h1>Abaya Collection</h1>
+            <p>Discover timeless elegance with our premium abayas, designed to make every occasion special.</p>
+            <a href="#collection" class="gold-btn">SHOP NOW →</a>
+        </div>
+
+        <div class="slider-dots">
+            <button class="slider-dot active" aria-label="Slide 1"></button>
+            <button class="slider-dot" aria-label="Slide 2"></button>
+            <button class="slider-dot" aria-label="Slide 3"></button>
+        </div>
+
+    </section>
+
+    <section class="services">
+
+        <div class="service-item">
+            <h6>🚚 Free Shipping</h6>
+            <p>On orders above Rs. 3000</p>
+        </div>
+
+        <div class="service-item">
+            <h6>🔒 Secure Shopping</h6>
+            <p>Safe shopping experience</p>
+        </div>
+
+        <div class="service-item">
+            <h6>💬 Customer Support</h6>
+            <p>We're here to help</p>
+        </div>
+
+        <div class="service-item">
+            <h6>🎁 Premium Quality</h6>
+            <p>Elegance in every detail</p>
+        </div>
+
+    </section>
+
+    <section class="container" id="collection">
+
+        <div class="section-heading">
+            <h2>New Arrivals</h2>
+            <p>Discover our latest premium abaya collection</p>
+        </div>
+
+        <div class="row">
+
+            @foreach (var item in products)
+            {
+                string imagePath = item.Image;
+
+                if (string.IsNullOrWhiteSpace(imagePath))
+                {
+                    imagePath = "/NewFolder3/minimal-black-abaya.jpg";
+                }
+                else if (!imagePath.StartsWith("/") && !imagePath.StartsWith("~/"))
+                {
+                    imagePath = "/NewFolder3/" + imagePath;
+                }
+
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="product-card">
+
+                        <div class="product-image">
+                            <a asp-controller="ProductDetails"
+                               asp-action="Details"
+                               asp-route-id="@item.ProductId">
+                                <img src="@Url.Content(imagePath)"
+                                     alt="@item.ProductName" />
+                            </a>
+                        </div>
+
+                        <div class="product-info">
+
+                            <h5>@item.ProductName</h5>
+
+                            <div class="product-price">
+                                Rs. @item.Price
+                            </div>
+
+                            <div class="product-actions">
+
+                                <a asp-controller="ProductDetails"
+                                   asp-action="Details"
+                                   asp-route-id="@item.ProductId"
+                                   class="detail-btn">
+                                    View Details
+                                </a>
+
+                                <a asp-controller="ProductDetails"
+                                   asp-action="Details"
+                                   asp-route-id="@item.ProductId"
+                                   class="cart-btn">
+                                    🛒 Add to Cart
+                                </a>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </section>
+
+    <section class="container text-center py-5" id="about">
+        <h2>About AbayaStore</h2>
+        <p class="mt-3">
+            We believe in timeless modest fashion.
+            Explore elegant designs created with style, comfort and quality.
+        </p>
+    </section>
+
+    <footer class="luxury-footer" id="contact">
+        <h3>ABAYASTORE</h3>
+        <p>Modest Fashion, Timeless Elegance</p>
+        <p>Contact Us | Customer Support</p>
+        <p>© 2026 AbayaStore. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+<script>
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".slider-dot");
+
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove("active"));
+        dots.forEach(dot => dot.classList.remove("active"));
+
+        currentSlide = index;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+    }
+
+    dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => showSlide(index));
+    });
+
+    if (slides.length > 0) {
+        setInterval(() => {
+            showSlide((currentSlide + 1) % slides.length);
+        }, 4000);
+    }
+</script>

@@ -1,0 +1,128 @@
+﻿@model IEnumerable<AbayaStore.Models.Order>
+
+@{
+    ViewData["Title"] = "My Order History";
+}
+
+<style>
+    .orders-page {
+        background: #f8f5ef;
+        min-height: 80vh;
+        padding: 50px 15px;
+    }
+
+    .orders-container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .orders-title {
+        text-align: center;
+        color: #b08d57;
+        font-family: Georgia, serif;
+        margin-bottom: 35px;
+    }
+
+    .orders-table {
+        background: white;
+        border: 1px solid #d8c5a0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    }
+
+        .orders-table th {
+            background: #211d19;
+            color: #c9a66b;
+            padding: 16px;
+        }
+
+        .orders-table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+    .status {
+        background: #f1e6d2;
+        color: #72552b;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    .empty-orders {
+        text-align: center;
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+    }
+</style>
+
+<div class="orders-page">
+    <div class="orders-container">
+
+        <h2 class="orders-title">MY ORDER HISTORY</h2>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="table-responsive orders-table">
+                <table class="table table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Order Date</th>
+                            <th>Total Amount</th>
+                            <th>Order Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>#@order.OrderId</td>
+
+                                <td>
+                                    @order.OrderDate.ToString("dd MMM yyyy")
+                                </td>
+
+                                <td>
+                                    Rs. @order.TotalAmount.ToString("N2")
+                                </td>
+
+                                <td>
+                                    <span class="status">
+                                        @order.Status
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="empty-orders">
+                <h4>No Orders Found</h4>
+                <p>You have not placed any orders yet.</p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="btn btn-dark">
+                    Start Shopping
+                </a>
+            </div>
+        }
+
+        <div class="text-center mt-4">
+            <a asp-controller="CustomerProfile"
+               asp-action="Index">
+                Back to My Profile
+            </a>
+        </div>
+
+    </div>
+</div>

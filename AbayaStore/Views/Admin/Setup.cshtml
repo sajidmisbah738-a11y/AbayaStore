@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Create Admin Account";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Create Admin | AbayaStore</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #171512;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .setup-box {
+            background: #f8f3eb;
+            width: 90%;
+            max-width: 430px;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #b08d57;
+            font-family: Georgia, serif;
+        }
+
+        p {
+            text-align: center;
+            color: #665d52;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c9b99f;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #b08d57;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: #b42318;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="setup-box">
+        <h1>AbayaStore</h1>
+        <p>Create Your Admin Account</p>
+
+        <form asp-controller="Admin" asp-action="Setup" method="post">
+            @Html.AntiForgeryToken()
+
+            <label>Admin Username</label>
+            <input type="text" name="username" required />
+
+            <label>Admin Password</label>
+            <input type="password" name="password"
+                   minlength="12" required />
+
+            <button type="submit">Create Admin Account</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="error">@ViewBag.Error</div>
+        }
+    </div>
+</body>
+</html>

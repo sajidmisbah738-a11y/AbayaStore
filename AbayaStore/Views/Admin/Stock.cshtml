@@ -1,0 +1,125 @@
+﻿@model IEnumerable<AbayaStore.Models.Product>
+
+@{
+    ViewData["Title"] = "Stock Management";
+}
+
+<style>
+    body {
+        background: #f7f3ed;
+    }
+
+    .stock-page {
+        padding: 40px 0;
+    }
+
+    .heading {
+        font-family: Georgia,serif;
+        color: #211d19;
+    }
+
+    .stock-table {
+        background: white;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+        .stock-table th {
+            background: #211d19;
+            color: #e8d4a9;
+            padding: 15px;
+        }
+
+        .stock-table td {
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+    .stock-input {
+        width: 100px;
+        padding: 8px;
+        border: 1px solid #ddd3c4;
+        border-radius: 5px;
+    }
+
+    .update-btn {
+        background: #211d19;
+        color: white;
+        border: none;
+        padding: 9px 15px;
+        border-radius: 5px;
+    }
+
+    .in-stock {
+        color: #287447;
+        font-weight: bold;
+    }
+
+    .out-stock {
+        color: #b52b2b;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container stock-page">
+    <h1 class="heading">Stock Management</h1>
+    <p>Manage product availability and inventory.</p>
+
+    <div class="table-responsive mt-4">
+        <table class="stock-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Current Stock</th>
+                    <th>Availability</th>
+                    <th>Update Stock</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var product in Model)
+                {
+                    <tr>
+                        <td>@product.ProductName</td>
+                        <td>Rs. @product.Price.ToString("N0")</td>
+                        <td>@product.StockQuantity</td>
+                        <td>
+                            @if (product.StockQuantity > 0)
+                            {
+                                <span class="in-stock">In Stock</span>
+                            }
+                            else
+                            {
+                                <span class="out-stock">Out of Stock</span>
+                            }
+                        </td>
+                        <td>
+                            <form asp-controller="AdminStock"
+                                  asp-action="UpdateStock"
+                                  method="post">
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden" name="id"
+                                       value="@product.ProductId" />
+
+                                <input type="number"
+                                       name="stockQuantity"
+                                       value="@product.StockQuantity"
+                                       min="0"
+                                       max="10000"
+                                       required
+                                       class="stock-input" />
+
+                                <button type="submit" class="update-btn">
+                                    Save
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

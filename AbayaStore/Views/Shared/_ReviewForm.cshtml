@@ -1,0 +1,53 @@
+﻿@model int
+
+<div class="review-form mt-4 p-4"
+     style="background:#faf7f1; border:1px solid #d8c5a0; border-radius:10px;">
+
+    <h3 style="color:#b08d57;">WRITE A REVIEW</h3>
+
+    @if (TempData["ReviewSuccess"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["ReviewSuccess"]
+        </div>
+    }
+
+    @if (TempData["ReviewError"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ReviewError"]
+        </div>
+    }
+
+    <form method="post" action="@Url.Content("~/Reviews/Create")">
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="productId" value="@Model" />
+
+        <label class="fw-bold">Your Rating</label>
+
+        <select name="rating" class="form-select mb-3" required>
+            <option value="">Select Stars</option>
+            <option value="5">★★★★★ - Excellent</option>
+            <option value="4">★★★★ - Very Good</option>
+            <option value="3">★★★ - Good</option>
+            <option value="2">★★ - Fair</option>
+            <option value="1">★ - Poor</option>
+        </select>
+
+        <label class="fw-bold">Your Review</label>
+
+        <textarea name="comment"
+                  class="form-control mb-3"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Write your experience..."
+                  required></textarea>
+
+        <button type="submit"
+                class="btn"
+                style="background:#b08d57;color:white;">
+            SUBMIT REVIEW
+        </button>
+    </form>
+</div>

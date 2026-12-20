@@ -1,0 +1,186 @@
+﻿@model AbayaStore.Models.Product
+
+@{
+    ViewData["Title"] = "Add New Product";
+    var categories = ViewBag.Categories as IEnumerable<AbayaStore.Models.Category>
+                     ?? Enumerable.Empty<AbayaStore.Models.Category>();
+}
+
+<style>
+    .product-form-page {
+        background: #faf7f1;
+        min-height: 85vh;
+        padding: 45px 15px;
+    }
+
+    .product-form-card {
+        max-width: 750px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+        border: 1px solid #e8dfd1;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(0,0,0,.06);
+    }
+
+        .product-form-card h2 {
+            color: #211d19;
+            font-family: Georgia, serif;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+    .form-subtitle {
+        text-align: center;
+        color: #8b8175;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        color: #302820;
+        font-weight: 600;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #d9cbb8;
+        padding: 11px;
+        border-radius: 6px;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #ad8b54;
+            box-shadow: 0 0 0 3px rgba(173,139,84,.12);
+        }
+
+    .btn-gold {
+        background: #a98750;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 6px;
+    }
+
+        .btn-gold:hover {
+            background: #806238;
+            color: white;
+        }
+
+    .btn-back {
+        color: #806238;
+        text-decoration: none;
+        padding: 12px 20px;
+    }
+</style>
+
+<div class="product-form-page">
+    <div class="product-form-card">
+
+        <h2>Add New Product</h2>
+        <p class="form-subtitle">Add a product to your Abaya Collection</p>
+
+        <form asp-controller="Admin"
+              asp-action="AddProduct"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="ProductName" class="form-label">
+                    Product Name
+                </label>
+                <input asp-for="ProductName"
+                       class="form-control"
+                       placeholder="Enter product name" />
+                <span asp-validation-for="ProductName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CategoryId" class="form-label">
+                    Select Category
+                </label>
+
+                <select asp-for="CategoryId"
+                        class="form-select"
+                        required>
+                    <option value="">-- Choose Category --</option>
+
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category.CategoryId">
+                            @category.CategoryName
+                        </option>
+                    }
+                </select>
+
+                <span asp-validation-for="CategoryId"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label">
+                    Description
+                </label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter product description"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Price" class="form-label">
+                    Price (PKR)
+                </label>
+                <input asp-for="Price"
+                       type="number"
+                       step="0.01"
+                       min="0"
+                       class="form-control"
+                       placeholder="Enter price" />
+                <span asp-validation-for="Price"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="StockQuantity" class="form-label">
+                    Stock Quantity
+                </label>
+                <input asp-for="StockQuantity"
+                       type="number"
+                       min="0"
+                       class="form-control" />
+                <span asp-validation-for="StockQuantity"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Product Image</label>
+                <input type="file"
+                       name="imageFile"
+                       class="form-control"
+                       accept=".jpg,.jpeg,.png,.webp"
+                       required />
+                <small class="text-muted">
+                    JPG, PNG or WEBP. Maximum size 5 MB.
+                </small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn-gold">
+                    Save Product
+                </button>
+
+                <a asp-controller="Admin"
+                   asp-action="Products"
+                   class="btn-back">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>

@@ -1,0 +1,293 @@
+﻿@model AbayaStore.Models.Order
+
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<style>
+    .confirmation-page {
+        background: #faf7f1;
+        min-height: 85vh;
+        padding: 55px 15px;
+    }
+
+    .confirmation-box {
+        background: white;
+        max-width: 850px;
+        margin: auto;
+        padding: 40px;
+        border-radius: 14px;
+        border: 1px solid #eee5d9;
+        box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    }
+
+    .success-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 50%;
+        background: #e8f3e8;
+        color: #347a45;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        margin: 0 auto 20px;
+    }
+
+    .confirmation-title {
+        text-align: center;
+        font-family: Georgia, serif;
+        color: #211d19;
+    }
+
+    .confirmation-message {
+        text-align: center;
+        color: #887d70;
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-family: Georgia, serif;
+        color: #211d19;
+        margin: 25px 0 15px;
+        font-size: 22px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee5d9;
+    }
+
+    .detail-label {
+        color: #887d70;
+    }
+
+    .detail-value {
+        color: #211d19;
+        font-weight: 600;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .order-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee5d9;
+    }
+
+    .order-img {
+        width: 85px;
+        height: 105px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .item-info {
+        flex: 1;
+    }
+
+        .item-info h5 {
+            font-family: Georgia, serif;
+            color: #211d19;
+            margin-bottom: 6px;
+        }
+
+    .item-options {
+        color: #887d70;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .item-price {
+        color: #9a713c;
+        font-weight: bold;
+        text-align: right;
+    }
+
+    .total-box {
+        background: #211d19;
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 25px;
+    }
+
+        .total-box h4 {
+            color: #e8c58d;
+            font-family: Georgia, serif;
+        }
+
+    .status {
+        display: inline-block;
+        background: #fff0d9;
+        color: #94652c;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .gold-button {
+        display: inline-block;
+        background: #d9b47c;
+        color: #211d19;
+        padding: 13px 28px;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-top: 25px;
+    }
+
+        .gold-button:hover {
+            background: #c49a60;
+            color: #211d19;
+        }
+
+    @@media(max-width: 600px) {
+        .confirmation-box {
+            padding: 22px 16px;
+        }
+
+        .order-img {
+            width: 65px;
+            height: 85px;
+        }
+
+        .item-info h5 {
+            font-size: 16px;
+        }
+    }
+</style>
+
+<div class="confirmation-page">
+    <div class="container">
+
+        <div class="confirmation-box">
+
+            <div class="success-icon">✓</div>
+
+            <h1 class="confirmation-title">
+                Thank You For Your Order!
+            </h1>
+
+            <p class="confirmation-message">
+                Your order has been placed successfully.
+                We appreciate your shopping with us.
+            </p>
+
+            <h3 class="section-title">Order Information</h3>
+
+            <div class="detail-row">
+                <span class="detail-label">Order Number</span>
+                <span class="detail-value">#@Model.OrderId</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Order Date</span>
+                <span class="detail-value">
+                    @Model.OrderDate.ToString("dd MMM yyyy, hh:mm tt")
+                </span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Order Status</span>
+                <span class="status">@Model.Status</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Payment Method</span>
+                <span class="detail-value">Cash on Delivery</span>
+            </div>
+
+            <h3 class="section-title">Customer Information</h3>
+
+            <div class="detail-row">
+                <span class="detail-label">Full Name</span>
+                <span class="detail-value">@Model.CustomerName</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">@Model.Email</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Phone</span>
+                <span class="detail-value">@Model.Phone</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">Address</span>
+                <span class="detail-value">@Model.Address</span>
+            </div>
+
+            <div class="detail-row">
+                <span class="detail-label">City</span>
+                <span class="detail-value">@Model.City</span>
+            </div>
+
+            <h3 class="section-title">Your Ordered Products</h3>
+
+            @if (Model.Items != null && Model.Items.Any())
+            {
+                @foreach (var item in Model.Items)
+                {
+                    var imageName = item.ProductName switch
+                    {
+                        "Classic Black Abaya" => "minimal-black-abaya.jpg",
+                        "Elegant Embroidered Abaya" => "stylish-black-abaya.jpg",
+                        "Luxury Open Abaya" => "classic-open-abaya.jpg",
+                        _ => ""
+                    };
+
+                    <div class="order-item">
+
+                        @if (!string.IsNullOrEmpty(imageName))
+                        {
+                            <img src="@Url.Content("~/NewFolder3/" + imageName)"
+                                 class="order-img"
+                                 alt="@item.ProductName" />
+                        }
+
+                        <div class="item-info">
+                            <h5>@item.ProductName</h5>
+
+                            <div class="item-options">
+                                <div>Size: @item.Size</div>
+                                <div>Length: @item.Length</div>
+                                <div>Quantity: @item.Quantity</div>
+                                <div>Price: Rs. @item.Price.ToString("N2")</div>
+                            </div>
+                        </div>
+
+                        <div class="item-price">
+                            Rs. @((item.Price * item.Quantity).ToString("N2"))
+                        </div>
+
+                    </div>
+                }
+            }
+
+            <div class="total-box">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Total Amount</h4>
+                    <h4 class="mb-0">
+                        Rs. @Model.TotalAmount.ToString("N2")
+                    </h4>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="/Product" class="gold-button">
+                    CONTINUE SHOPPING
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
